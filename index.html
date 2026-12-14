@@ -3,80 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b09">
-  <meta name="description" content="Viver-lad — пространство для обучения, открытий и историй.">
-  <title>Viver-lad</title>
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="Viver-lab — экосистема знаний, визуальных историй и технологий.">
+  <title>Viver-lab — Ecosystem</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root{color-scheme:dark;--black:#080b09;--surface:#101713;--surface2:#14231b;--emerald:#08734f;--emerald-bright:#13a875;--gold:#d6b45d;--gold-soft:#ead69b;--text:#f5f1e6;--muted:#a7b2a9;--line:rgba(214,180,93,.28)}
+    :root{color-scheme:dark;--bg:#09080d;--gold:#cdb18d;--gold-bright:#e0c7a6;--text:#eee9e4;--muted:#a39ba0;--line:rgba(205,177,141,.22)}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,rgba(8,115,79,.34),transparent 48%),linear-gradient(180deg,#080b09 0%,#0b100d 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .wrap{width:min(100% - 34px,720px);margin:0 auto;padding:calc(38px + env(safe-area-inset-top)) 0 calc(38px + env(safe-area-inset-bottom))}
-    header{text-align:center;padding:38px 12px 42px}
-    .brand-logo{display:block;width:min(100%,300px);height:auto;max-height:300px;object-fit:contain;margin:0 auto 22px;filter:drop-shadow(0 8px 24px rgba(214,180,93,.12))}\n    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
-    .eyebrow:before,.eyebrow:after{content:"";display:block;width:23px;height:1px;background:var(--gold);opacity:.7}
-    h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(48px,12vw,72px);letter-spacing:.025em;margin:18px 0 12px;color:var(--gold-soft);text-shadow:0 0 34px rgba(214,180,93,.12)}
-    .intro{max-width:410px;margin:0 auto;color:var(--muted);line-height:1.7;font-size:14px}
-    .ornament{display:flex;align-items:center;justify-content:center;gap:9px;margin:27px auto 0;color:var(--gold)}
-    .ornament:before,.ornament:after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-    .ornament:after{transform:scaleX(-1)}
-    .ornament span{font-size:13px}
-    .section-label{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);margin:0 0 15px 4px}
-    .cards{display:grid;gap:13px}
-    .card{position:relative;display:flex;align-items:center;gap:16px;padding:19px 17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(115deg,rgba(16,29,22,.98),rgba(12,18,14,.98));color:inherit;text-decoration:none;overflow:hidden;transition:transform .18s,border-color .18s,background .18s}
-    .card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--emerald-bright);opacity:.85}
-    .card:active{transform:scale(.985);border-color:var(--gold);background:var(--surface2)}
-    .symbol{width:54px;height:54px;flex:0 0 54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#0c5a40,#102a1e);border:1px solid rgba(19,168,117,.24);font-size:25px}
-    .card:nth-child(2) .symbol{background:linear-gradient(145deg,#173b2b,#20251a)}
-    .card:nth-child(3) .symbol{background:linear-gradient(145deg,#123d30,#171d17)}
-    .copy{min-width:0;flex:1}
-    .copy h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:400;letter-spacing:.01em;margin:0 0 5px;color:var(--gold-soft)}
-    .copy p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
-    .arrow{font-size:25px;color:var(--gold);padding-left:3px}
-    .tag{display:inline-block;margin-top:9px;padding:4px 8px;border:1px solid rgba(19,168,117,.4);border-radius:99px;color:#72c9a4;font-size:9px;letter-spacing:.1em}
-    .soon{border-style:dashed;opacity:.86}.soon .tag{color:var(--gold);border-color:var(--line)}
-    footer{text-align:center;color:#68766c;font-size:10px;letter-spacing:.16em;margin-top:31px}
-    @media(min-width:600px){.card{padding:22px 24px}.symbol{width:62px;height:62px;flex-basis:62px}}
-    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+    .stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7;background-image:radial-gradient(circle at 16% 18%,#bcb5b2 0 1px,transparent 2px),radial-gradient(circle at 72% 13%,#bcb5b2 0 1px,transparent 2px),radial-gradient(circle at 86% 39%,#bcb5b2 0 1px,transparent 2px),radial-gradient(circle at 28% 61%,#bcb5b2 0 1px,transparent 2px),radial-gradient(circle at 64% 78%,#bcb5b2 0 1px,transparent 2px),radial-gradient(circle at 8% 86%,#bcb5b2 0 1px,transparent 2px)}
+    .stars:after{content:"";position:absolute;inset:0;background-image:linear-gradient(28deg,transparent 49.8%,rgba(160,150,160,.09) 50%,transparent 50.2%),linear-gradient(112deg,transparent 49.8%,rgba(160,150,160,.07) 50%,transparent 50.2%);background-size:290px 260px,370px 330px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .top{position:relative;z-index:2;text-align:center;padding:28px 20px 22px;border-bottom:1px solid rgba(205,177,141,.12);background:rgba(9,8,13,.82);backdrop-filter:blur(10px)}
+    .brand{font:400 13px/1.4 Arial,sans-serif;letter-spacing:.32em;color:#d6d0d0;text-transform:uppercase;margin-bottom:24px}
+    .nav{display:flex;justify-content:center;gap:clamp(18px,6vw,52px);flex-wrap:wrap}
+    .nav a{font:400 11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8f878e;text-decoration:none;transition:color .2s}
+    .nav a:hover,.nav a:focus{color:var(--gold-bright)}
+    main{width:min(100% - 38px,760px);margin:0 auto}
+    .hero{text-align:center;padding:clamp(92px,17vh,150px) 0 76px;position:relative}
+    .eyebrow{font:400 11px Arial,sans-serif;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+    h1{font-size:clamp(43px,10vw,76px);line-height:1.13;font-weight:400;letter-spacing:-.035em;margin:42px auto 28px;max-width:700px;color:#f0eae6}
+    h1 span{color:var(--gold)}
+    .lead{font-size:clamp(18px,4.4vw,27px);line-height:1.75;color:#c7bec0;max-width:650px;margin:0 auto}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:58px auto 0;max-width:640px}
+    .pillar{text-align:center;min-width:0}
+    .pillar small{display:block;font:400 10px Arial,sans-serif;letter-spacing:.23em;color:#a49ba0;margin-bottom:17px}
+    .orbit{width:23px;height:23px;border:2px solid var(--gold);border-radius:50%;margin:0 auto 23px;position:relative;box-shadow:0 0 0 5px rgba(205,177,141,.08)}
+    .orbit:after{content:"";position:absolute;inset:4px;border:1px solid rgba(205,177,141,.6);border-radius:50%}
+    .pillar strong{display:block;font-size:clamp(16px,3.7vw,22px);font-weight:400;color:#e8dfdc}
+    .section{padding:46px 0 88px}
+    .section-title{text-align:center;font:400 11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 25px}
+    .links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .link{display:flex;flex-direction:column;justify-content:space-between;min-height:160px;padding:21px 17px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(27,22,27,.7),rgba(12,10,15,.72));color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+    .link:hover,.link:focus{border-color:var(--gold);transform:translateY(-3px)}
+    .link .num{font:400 10px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}
+    .link h2{font-size:clamp(17px,3.5vw,23px);font-weight:400;line-height:1.25;margin:24px 0 9px}
+    .link p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+    .link .go{align-self:flex-end;color:var(--gold);font:24px Arial,sans-serif;margin-top:14px}
+    footer{text-align:center;border-top:1px solid rgba(205,177,141,.14);padding:26px 12px calc(30px + env(safe-area-inset-bottom));font:10px Arial,sans-serif;letter-spacing:.25em;color:#81777f}
+    @media(max-width:520px){.top{padding-top:27px}.nav{gap:18px 22px}.nav a{font-size:10px}.hero{padding-top:105px}.pillars{gap:5px;margin-top:64px}.pillar small{font-size:9px;letter-spacing:.16em}.pillar strong{font-size:16px}.links{grid-template-columns:1fr}.link{min-height:125px;padding:19px 20px}.link h2{margin:18px 0 7px}.link .go{margin-top:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">пространство знаний и историй</div>
-      <h1>Viver-lad</h1>
-      <p class="intro">Место, где знания становятся открытиями, а каждый новый шаг — маленьким приключением.</p>
-      <div class="ornament" aria-hidden="true"><span>✧</span></div>
-    </header>
-    <section aria-labelledby="choose">
-      <p class="section-label" id="choose">Выбери своё направление</p>
-      <nav class="cards">
-        <a class="card" href="modules/serbian/index.html">
-          <div class="symbol" aria-hidden="true">🇷🇸</div>
-          <div class="copy"><h2>Сербский язык</h2><p>Уроки A1–A2, словарь, произношение, упражнения и проверка знаний.</p><span class="tag">КУРС ДОСТУПЕН</span></div>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="card soon" href="modules/english/index.html">
-          <div class="symbol" aria-hidden="true">🇬🇧</div>
-          <div class="copy"><h2>Английский язык</h2><p>От первых слов к простым диалогам и уверенной практике.</p><span class="tag">СКОРО ОТКРОЕТСЯ</span></div>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="card" href="modules/game/index.html">
-          <div class="symbol" aria-hidden="true">🪞</div>
-          <div class="copy"><h2>Ульви: сквозь зеркало</h2><p>История, загадки и путешествие в загадочный мир.</p><span class="tag">ИГРОВОЙ ПРОТОТИП</span></div>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
-      </nav>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">Viver Ecosystem</div>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#viver-lab">Viver Lab</a>
+      <a href="#viver-visual">Viver Visual</a>
+      <a href="#fox-lab">Fox Lab</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Viver Ecosystem</div>
+      <h1>Знания <span>×</span> Образы<br><span>×</span> Истории</h1>
+      <p class="lead">Создаём пространство, где обучение, визуальные идеи и технологии соединяются в единое целое.</p>
+      <div class="pillars" aria-label="Три направления экосистемы">
+        <div class="pillar"><small>СМЫСЛ</small><div class="orbit"></div><strong>Viver Lab</strong></div>
+        <div class="pillar"><small>ОБРАЗ</small><div class="orbit"></div><strong>Viver Visual</strong></div>
+        <div class="pillar"><small>СИСТЕМА</small><div class="orbit"></div><strong>Fox Lab</strong></div>
+      </div>
     </section>
-    <footer>VIVER-LAD · РАСТИ В СВОЁМ РИТМЕ</footer>
+    <section class="section" aria-labelledby="directions">
+      <h2 class="section-title" id="directions">Исследуй экосистему</h2>
+      <div class="links">
+        <a class="link" id="viver-lab" href="modules/serbian/index.html">
+          <span class="num">01 / VIVER LAB</span>
+          <div><h2>Языки и знания</h2><p>Изучай новое, тренируй навыки и открывай другие культуры.</p></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link" id="viver-visual" href="modules/game/index.html">
+          <span class="num">02 / VIVER VISUAL</span>
+          <div><h2>Истории и образы</h2><p>Погружайся в миры, где воображение становится опытом.</p></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="link" id="fox-lab" href="modules/english/index.html">
+          <span class="num">03 / FOX LAB</span>
+          <div><h2>Инструменты и практика</h2><p>Экспериментируй, собирай систему и двигайся дальше.</p></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   </main>
+  <footer>VIVER-LAB · РАСТИ В СВОЁМ РИТМЕ</footer>
   <script>
     (() => {
       const app = window.Telegram && window.Telegram.WebApp;
       if (!app) return;
-      app.ready();
-      app.expand();
-      try { app.setHeaderColor('#080b09'); app.setBackgroundColor('#080b09'); } catch (_) {}
+      app.ready(); app.expand();
+      try { app.setHeaderColor('#09080d'); app.setBackgroundColor('#09080d'); } catch (_) {}
     })();
   </script>
 </body>
