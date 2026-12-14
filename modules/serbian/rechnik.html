@@ -5,7 +5,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="sync.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4C1B32">
+<meta name="theme-color" content="#09282d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,6 +150,61 @@ input::placeholder,textarea::placeholder{color:#829895!important}
 #dictfab{background:#17645f!important;color:#fff!important;border-color:#347d78!important}
 a{color:#8fc4bb!important}
 </style>
+<style id="fox-lab-visual-fix">
+:root{color-scheme:dark;--paper:#04171b!important;--surface:#0a2226!important;--ink:#e8e9e6!important;--ink-soft:#b4c4c0!important;--plum:#17645f!important;--plum-deep:#0b3438!important;--berry:#a92f3b!important;--gold:#347d78!important;--danube:#347d78!important;--line:#1b4448!important;--line-soft:#173b40!important}
+html,body{background:#04171b!important;color:#e8e9e6!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(35,104,99,.16),transparent 55%)!important;color:#e8e9e6!important;font-family:Manrope,Arial,sans-serif!important}
+.topnav{background:#09282d!important;box-shadow:0 2px 14px rgba(0,0,0,.22)!important}
+.topnav .brand{color:#dce8e4!important}
+.topnav .section-back{background:#0b3438!important;color:#dce8e4!important;border-color:#347d78!important}
+.topnav .tab{background:#0b3438!important;color:#dce8e4!important;border-color:#347d78!important}
+.topnav .tab.active-tab{background:#347d78!important;color:#041b1d!important;border-color:#69aaa1!important}
+.topnav .tab.done{box-shadow:inset 0 0 0 2px #73c5a8!important}
+.hero,.next{background:linear-gradient(160deg,#0b292d,#04171b)!important;color:#e8e9e6!important}
+.hero .kicker,.hero p,.hero .lead{color:#b4c9c4!important}
+.hero::after{background:linear-gradient(90deg,#347d78 0 55%,#a92f3b 55% 100%)!important}
+h1,h2,h3,h4,.dual span,.part-head .n{font-family:"Cormorant Garamond",Georgia,serif!important;color:#e8e9e6!important}
+p,li,label,small,.muted,.foot,.pn-mid{color:#b4c4c0}
+.card,.dialog,.call,.call.warn,.call.remember,.call.tip,.call.mistake,.next,.answers,.answers .body,.bubble,.ex,.vgrid,.vw,.psg,.rule,.vocab-box,.example,.note,.tip,.theory,.exercise,.explanation,.model,.part{background:#0a2226!important;color:#e8e9e6!important;border-color:#1b4448!important;box-shadow:none!important}
+.call{border-left:5px solid #347d78!important}
+.call.warn{border-left-color:#a92f3b!important}
+.call.remember{border-left-color:#c1a875!important}
+.call.tip{border-left-color:#347d78!important}
+.call.mistake{border-left-color:#a86d4d!important}
+.call .lab,.call strong,.call b,.card strong,.card b,.dialog strong{color:#d8e7e2!important}
+.call *, .dialog *, .card *, .answers *, .next *{color:inherit}
+.call .lab{color:#9dc9c1!important}
+.call.warn .lab{color:#e7a0a6!important}
+.call.remember .lab{color:#d7c49a!important}
+.call.tip .lab{color:#9dc9c1!important}
+table,thead,tbody,tr,th,td{background:#0a2226!important;color:#e8e9e6!important;border-color:#1b4448!important}
+thead th,th{background:#103238!important;color:#c8ded8!important}
+tbody tr:nth-child(even),tbody tr:nth-child(odd),table.reg td:last-child{background:#0a2226!important}
+td.sr,th.sr,.lat-word,.ex .s,.model .m{color:#d9e9e3!important}
+table.reg th:last-child{background:#174a49!important}
+code{background:#15383b!important;color:#d8e7e2!important}
+.inp,.inp.wide,textarea.ta,input,textarea,select{background:#071c20!important;color:#e8e9e6!important;border-color:#347d78!important}
+.inp::placeholder,input::placeholder,textarea::placeholder{color:#829895!important}
+.inp.correct,.inp.tr.correct{background:#123b35!important;color:#d8eee4!important}
+.inp.incorrect{background:#451f29!important;color:#ffe0df!important}
+.opt,.pagenav button,.check-btn{background:#17645f!important;color:#f0f2ed!important;border-color:#347d78!important}
+.opt.sel,.check-btn{background:#286f69!important}
+.check input{border-color:#5b9e96!important}
+.check label:hover{background:#103238!important}
+details.answers{background:#0a2226!important;border-color:#347d78!important}
+details.answers summary{color:#a9d1c9!important}
+#toast{background:#103238!important;color:#e8e9e6!important}
+#dictfab{background:#17645f!important;color:#fff!important;border-color:#347d78!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+a{color:#8fc4bb!important}
+.back-home,.btn.alt,.ghost{background:#0b292e!important;color:#c5d8d1!important;border-color:#347d78!important}
+</style>
+<script id="telegram-fox-colors">
+(function(){
+ var tg=window.Telegram&&window.Telegram.WebApp;
+ if(!tg)return;
+ try{tg.setHeaderColor('#09282d');tg.setBackgroundColor('#04171b');}catch(e){}
+})();
+</script>
 </head><body>
 <a class="section-return" href="index.html" aria-label="Вернуться к разделам сербского курса">← К разделам сербского</a>
 <div class="hero"><h1>📚 Базовый словарь</h1><p>Слова, которые нужны, чтобы просто разговаривать</p></div>
