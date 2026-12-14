@@ -1,0 +1,13 @@
+[Unit]
+Description=Viver-lab Telegram bot
+After=network-online.target
+
+[Service]
+User=nastya
+WorkingDirectory=/home/nastya/learning-hub/bot
+ExecStart=/home/nastya/learning-hub/bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
