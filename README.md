@@ -1,51 +1,19 @@
 # Learning Hub
 
-Telegram Mini App that brings learning and interactive activities together in one place.
+Telegram Mini App for language learning and interactive experiences.
 
-## Main menu
+## Modules
 
-- 🇷🇸 **Serbian** — existing Serbian A1–A2 learning app, migrated from [srpski](https://github.com/nastyabalakina4-a11y/srpski).
-- 🇬🇧 **English** — English learning track (to be developed).
-- 🎮 **Game** — standalone game module (source ZIP is expected).
+- 🇷🇸 **Serbian** — migrated A1–A2 course, lessons, vocabulary, dictionary, exam and practice games. Open `modules/serbian/index.html`.
+- 🇬🇧 **English** — planned.
+- 🎮 **Ulvi: Through the Mirror** — game prototype in `modules/game/index.html`.
 
-## Product goals
+## Migration status
 
-- One Telegram Mini App with a clear home screen and three sections.
-- Keep each learning/game module isolated so it can be developed and tested independently.
-- Preserve the existing Serbian app's lessons, vocabulary, audio, games, progress and PWA assets during migration.
-- Support Telegram WebApp while remaining usable in a regular mobile browser where practical.
+The Serbian app's HTML, JavaScript, JSON, PWA manifest and icon files are stored in `modules/serbian/`. Audio files (about 2,886 MP3s) remain hosted in the original `srpski` repository and the migrated course loads them from there, avoiding duplication of 22+ MB of media.
 
-## Planned structure
+The original `srpski` repository has not been modified.
 
-```text
-learning-hub/
-├── index.html              # Main menu / app entry point
-├── assets/                 # Shared styles, icons and images
-├── modules/
-│   ├── serbian/            # Migrated Serbian course and its assets
-│   ├── english/            # English course (planned)
-│   └── game/               # Game module (pending source archive)
-└── README.md
-```
+## Development
 
-The exact module structure will be adjusted after reviewing the source app and game archive, so that relative paths, audio, service worker behavior and saved progress are not broken.
-
-## Status
-
-- [x] GitHub repository created.
-- [x] Initial project plan documented.
-- [ ] Inspect and migrate the Serbian app.
-- [ ] Build the main menu and navigation.
-- [ ] Add the English learning section.
-- [ ] Inspect and integrate the game archive.
-- [ ] Test in Telegram WebApp and mobile browser.
-- [ ] Configure hosting and Telegram Mini App launch.
-
-## Source projects
-
-- Serbian course: https://github.com/nastyabalakina4-a11y/srpski
-- Game: pending ZIP upload
-
-## Development notes
-
-Do not modify the original `srpski` repository during migration. Changes should be made in this repository only.
+The app modules are kept separate so each can be developed and tested independently. Telegram WebApp integration and the shared home screen are next steps.
