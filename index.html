@@ -87,6 +87,7 @@ textarea{min-height:80px;resize:vertical}
 <div class="cards">
 <button class="card new" data-go="guides"><div class="symbol">📘</div><div class="copy"><h2>Гайды</h2><p>Бесплатные материалы — придут прямо в чат бота.</p><span class="tag n">БЕСПЛАТНО</span></div><span class="arrow">›</span></button>
 <button class="card new" data-go="lead"><div class="symbol">✦</div><div class="copy"><h2>Работать с Viver Lab</h2><p>AI-фотосессии, видео, AI-персонажи, стратегия и брендинг.</p><span class="tag n">ОСТАВИТЬ ЗАЯВКУ</span></div><span class="arrow">›</span></button>
+<a class="card new" data-tg href="https://t.me/+381638155064"><div class="symbol">💬</div><div class="copy"><h2>Написать менеджеру</h2><p>Вопрос по услугам, обучению или сотрудничеству — ответим в Telegram.</p><span class="tag n">НА СВЯЗИ</span></div><span class="arrow">›</span></a>
 <button class="card new" data-go="survey"><div class="symbol">📝</div><div class="copy"><h2>Короткий опрос</h2><p>4 вопроса — помогите выбрать, что запустить следующим.</p><span class="tag n">1 МИНУТА</span></div><span class="arrow">›</span></button>
 </div>
 <p class="section-label">Учиться</p>
@@ -172,6 +173,7 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#09080d');tg.setBackgroundColor('#09080d')}catch(_){}}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 $('#bookLink').href=BOOK_URL;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tg]');if(!a||!tg)return;e.preventDefault();tg.openTelegramLink(a.href);});
 const views=['home','book','guides','lead','prereg','survey','thanks'];
 function go(v,push=true){$$('.view').forEach(e=>e.classList.remove('on'));$('#v-'+v).classList.add('on');scrollTo(0,0);if(v==='survey')startSurvey();if(push)history.replaceState(null,'',v==='home'?location.pathname:'#'+v);}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();if(b.dataset.course)$('#course').value=b.dataset.course;go(b.dataset.go);});
