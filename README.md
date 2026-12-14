@@ -17,3 +17,6 @@ The original `srpski` repository has not been modified.
 ## Development
 
 The app modules are kept separate so each can be developed and tested independently. Telegram WebApp integration and the shared home screen are next steps.
+
+
+<!-- Trigger a fresh GitHub Pages deployment: 2026-12-14-1604 -->
