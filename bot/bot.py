@@ -26,7 +26,8 @@ BASE = Path(__file__).resolve().parent
 load_dotenv(BASE / ".env")
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID", "").strip()
+# Можно несколько через запятую: 111,222
+ADMIN_CHAT_IDS = [x.strip() for x in os.getenv("ADMIN_CHAT_ID", "").split(",") if x.strip()]
 WEBAPP_URL = os.environ["WEBAPP_URL"]
 ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "*")
 PORT = int(os.getenv("PORT", "8080"))
@@ -104,13 +105,13 @@ async def send_guide(user_id: int, guide_id: str) -> bool:
 
 
 async def notify_admin(text: str):
-    if not ADMIN_CHAT_ID:
+    if not ADMIN_CHAT_IDS:
         log.warning("ADMIN_CHAT_ID не задан, уведомление не отправлено: %s", text)
-        return
-    try:
-        await bot.send_message(int(ADMIN_CHAT_ID), text)
-    except Exception as e:  # не роняем приём формы из-за уведомления
-        log.error("Не удалось уведомить админа: %s", e)
+    for cid in ADMIN_CHAT_IDS:
+        try:
+            await bot.send_message(int(cid), text)
+        except Exception as e:  # не роняем приём формы из-за уведомления
+            log.error("Не удалось уведомить %s: %s", cid, e)
 
 
 # ---------- API для мини-приложения ----------
