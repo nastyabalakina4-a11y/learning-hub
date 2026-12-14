@@ -208,7 +208,7 @@ a{color:#8fc4bb!important}
 (function(){
  var tg=window.Telegram&&window.Telegram.WebApp;
  if(!tg)return;
- try{tg.setHeaderColor('#09282d');tg.setBackgroundColor('#04171b');}catch(e){}
+ try{tg.setHeaderColor("#09282d");tg.setBackgroundColor('#04171b');}catch(e){}
 })();
 </script>
 </head><body>
@@ -473,7 +473,7 @@ a{color:#8fc4bb!important}
 
   // ---------- boot ----------
   head();
-  if(tg){try{tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor("#4C1B32");if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(function(){if(CUR||document.getElementById('bk')){home();}else{location.href='index.html';}});}}catch(e){}}
+  if(tg){try{tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor("#09282d");if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(function(){if(CUR||document.getElementById('bk')){home();}else{location.href='index.html';}});}}catch(e){}}
   fetch('vocab.json').then(function(r){return r.json();}).then(function(d){V=d.items;home();}).catch(function(){app.innerHTML='<div class="card center"><p>Не удалось загрузить слова. Проверь интернет и открой страницу ещё раз.</p></div>';});
   if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 })();
