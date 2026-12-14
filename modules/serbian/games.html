@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Игры — Srpski</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="sync.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4C1B32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F5EFE3;--surface:#FCFAF4;--ink:#2B2230;--soft:#5F5260;--plum:#6E2A48;--deep:#4C1B32;--berry:#B23A5B;--gold:#B67C22;--teal:#2F6E72;--line:#E5D9C6;--ok:#2F7D4F;--bad:#B23A3A}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 70% at 100% 0%,#EFE4D0 0%,transparent 55%),var(--paper);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif;font-size:16px;line-height:1.5;padding-bottom:50px;user-select:none;-webkit-user-select:none}
+  .hero{padding:26px 22px 20px;text-align:center;color:#F7ECEF;background:linear-gradient(160deg,var(--plum),var(--deep));position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--gold) 0 33.3%,#F7ECEF 33.3% 66.6%,var(--berry) 66.6% 100%)}
+  .hero h1{font-family:'Spectral',serif;font-weight:600;font-size:27px;margin:0 0 6px}
+  .hero .st{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:14px}
+  .hero .st span{background:rgba(255,255,255,.14);border-radius:20px;padding:3px 12px}
+  .wrap{max-width:620px;margin:0 auto;padding:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  button{font:inherit;font-weight:600;cursor:pointer;border:none;border-radius:12px;padding:12px 16px}
+  .btn{background:var(--plum);color:#fff}.btn.alt{background:#fff;border:1.5px solid var(--plum);color:var(--plum)}.btn.full{width:100%}
+  select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);margin-top:6px}
+  .src label{font-size:13.5px;color:var(--soft)}
+  .src .row{display:flex;gap:8px}.src .row>div{flex:1}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .g{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:left;color:var(--ink);font-weight:500;display:flex;flex-direction:column;gap:2px}
+  .g b{font-family:'Spectral',serif;font-size:17px;color:var(--deep)}
+  .g .e{font-size:28px}.g small{color:var(--soft);font-size:12.5px}.g .bs{color:var(--gold);font-weight:700;font-size:12.5px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;color:var(--deep)}
+  .top .bk{background:none;color:var(--plum);padding:6px 0}
+  .bar{height:7px;background:var(--line);border-radius:7px;overflow:hidden;margin-bottom:12px}.bar>i{display:block;height:100%;background:var(--teal);width:100%;transition:width .2s linear}
+  .q{font-family:'Spectral',serif;font-size:30px;font-weight:700;color:var(--deep);text-align:center;margin:10px 0 6px;word-break:break-word}
+  .sub{text-align:center;color:var(--soft);font-size:14px;margin-bottom:10px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);color:var(--ink);font-weight:500;padding:13px 14px;margin-bottom:8px;border-radius:12px}
+  .opt.ok{background:#E3F3E8;border-color:var(--ok)}.opt.no{background:#F8E4E4;border-color:var(--bad)}
+  .play{width:100%;background:var(--gold);color:#fff;font-size:22px;padding:18px;margin:6px 0 12px}
+  .play.on{background:var(--teal)}
+  .fb{min-height:44px;text-align:center;font-size:14.5px;color:var(--soft);padding:4px 6px}
+  .fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+  .mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mc{aspect-ratio:1/0.82;border-radius:12px;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;padding:4px;word-break:break-word;line-height:1.15}
+  .mc.open{background:#fff;color:var(--deep);border:2px solid var(--gold)}
+  .mc.done{background:#E3F3E8;color:var(--ok);border:2px solid var(--ok)}
+  .mc.ru{font-weight:600;font-size:14px}
+  .slots,.tiles{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+  .slot{min-width:38px;height:46px;border-bottom:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--deep);padding:0 4px}
+  .slot.f{border-color:var(--plum)}
+  .tile{background:#fff;border:2px solid var(--line);border-radius:11px;min-width:42px;height:46px;padding:0 10px;font-size:20px;font-weight:700;color:var(--deep)}
+  .tile.used{opacity:.25}
+  .sent{min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;background:#fff}
+  .tile.w{font-size:16px;font-weight:600;height:40px}
+  .big{font-family:'Spectral',serif;font-size:54px;font-weight:700;text-align:center;color:var(--deep);line-height:1.1}
+  .center{text-align:center}.soft{color:var(--soft)}.small{font-size:13.5px}
+  .row2{display:flex;gap:8px}.row2>*{flex:1}
+  .warn{background:#FFF4DC;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;margin-bottom:10px}
+  .combo{color:var(--gold);font-weight:700}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:9px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90%}#toast.show{opacity:1}
+  a.home{color:var(--plum);font-weight:600;text-decoration:none}
+</style></head><body>
+<div class="hero"><h1>🎮 Игры</h1><div class="st" id="stats"></div></div>
+<div class="wrap" id="app"><p class="center soft">Загрузка…</p></div>
+<div id="toast"></div>
+<script>var SENT=[{"sr":"Zdravo! Ja sam Ana. A ti?","ru":"Привет! Я Ана. А ты?","lvl":"A1"},{"sr":"Ćao, Ana! Ja sam Miloš. Drago mi je.","ru":"Чао, Ана! Я Милош. Приятно.","lvl":"A1"},{"sr":"Drago mi je i meni. Odakle si?","ru":"Мне тоже приятно. Ты откуда?","lvl":"A1"},{"sr":"Ja sam iz Novog Sada. A ti?","ru":"Я из Нови-Сада. А ты?","lvl":"A1"},{"sr":"Ja sam iz Rusije, iz Moskve.","ru":"Я из России, из Москвы.","lvl":"A1"},{"sr":"Super! Dobro došla u Srbiju!","ru":"Супер! Добро пожаловать в Сербию!","lvl":"A1"},{"sr":"Kako se zoveš?","ru":"Как тебя зовут?","lvl":"A1"},{"sr":"Zovem se Marija. A ti?","ru":"Меня зовут Мария. А ты?","lvl":"A1"},{"sr":"Zovem se Ana. Drago mi je.","ru":"Меня зовут Ана. Приятно.","lvl":"A1"},{"sr":"Meni je drago. Sviđa mi se ovde.","ru":"Мне тоже приятно. Мне здесь нравится.","lvl":"A1"},{"sr":"Vidimo se sutra?","ru":"Увидимся завтра?","lvl":"A1"},{"sr":"Ana, gde radiš?","ru":"Ана, где ты работаешь?","lvl":"A1"},{"sr":"Radim u kafiću, u centru. A ti?","ru":"Работаю в кафе, в центре. А ты?","lvl":"A1"},{"sr":"Ma ne, samo malo. Ne razumem sve.","ru":"Да нет, только немного. Я не всё понимаю.","lvl":"A1"},{"sr":"Razumeš više nego što misliš!","ru":"Понимаешь больше, чем думаешь!","lvl":"A1"},{"sr":"Ko je ovo?","ru":"Кто это?","lvl":"A1"},{"sr":"To je moja sestra. Zove se Mila.","ru":"Это моя сестра. Её зовут Мила.","lvl":"A1"},{"sr":"A ovo? Tvoj brat?","ru":"А это? Твой брат?","lvl":"A1"},{"sr":"Da, to je moj brat. On živi u Beogradu.","ru":"Да, это мой брат. Он живёт в Белграде.","lvl":"A1"},{"sr":"Ko su ovi ljudi na slici?","ru":"Кто эти люди на фото?","lvl":"A1"},{"sr":"Ovo su moje sestre i moji prijatelji.","ru":"Это мои сёстры и мои друзья.","lvl":"A1"},{"sr":"Puno ljudi! Lepo.","ru":"Много людей! Здорово.","lvl":"A1"},{"sr":"Dobar dan! Koliko košta kafa?","ru":"Добрый день! Сколько стоит кофе?","lvl":"A1"},{"sr":"Kafa je sto dinara.","ru":"Кофе — 100 динаров.","lvl":"A1"},{"sr":"A dva soka?","ru":"А два сока?","lvl":"A1"},{"sr":"Dva soka su dvesta dinara. Ukupno tristo.","ru":"Два сока — 200 динаров. Всего 300.","lvl":"A1"},{"sr":"Kad se vidimo, u subotu?","ru":"Когда встретимся, в субботу?","lvl":"A1"},{"sr":"Ne mogu u subotu, radim. Može u nedelju?","ru":"Не могу в субботу, работаю. Можно в воскресенье?","lvl":"A1"},{"sr":"Može! U koliko sati?","ru":"Можно! Во сколько?","lvl":"A1"},{"sr":"U šest uveče, u kafiću?","ru":"В шесть вечера, в кафе?","lvl":"A1"},{"sr":"Odlično, vidimo se!","ru":"Отлично, увидимся!","lvl":"A1"},{"sr":"Dobar dan! Izvolite.","ru":"Добрый день! Слушаю вас.","lvl":"A1"},{"sr":"Dobar dan. Molim vas, jelovnik.","ru":"Добрый день. Меню, пожалуйста.","lvl":"A1"},{"sr":"Izvolite. Šta želite?","ru":"Вот. Что желаете?","lvl":"A1"},{"sr":"Htela bih jednu kafu i vodu, molim.","ru":"Я бы хотела кофе и воду, пожалуйста.","lvl":"A1"},{"sr":"Odmah. Želite li nešto za jelo?","ru":"Сейчас. Хотите что-нибудь поесть?","lvl":"A1"},{"sr":"Ne, hvala, samo to. I račun, molim.","ru":"Нет, спасибо, только это. И счёт, пожалуйста.","lvl":"A1"},{"sr":"Dobar dan! Izvolite?","ru":"Добрый день! Что желаете?","lvl":"A1"},{"sr":"Dobar dan. Koliko košta kilo jabuka?","ru":"Добрый день. Сколько стоит кило яблок?","lvl":"A1"},{"sr":"Sto dinara kilo.","ru":"Сто динаров кило.","lvl":"A1"},{"sr":"Dajte mi dva kila, molim. Imate li paradajz?","ru":"Дайте мне два кило, пожалуйста. У вас есть помидоры?","lvl":"A1"},{"sr":"Imamo. Još nešto?","ru":"Есть. Ещё что-нибудь?","lvl":"A1"},{"sr":"Ne, to je sve. Koliko sve košta?","ru":"Нет, это всё. Сколько всё стоит?","lvl":"A1"},{"sr":"Dvesta pedeset dinara.","ru":"250 динаров.","lvl":"A1"},{"sr":"Izvinite, gde je autobuska stanica?","ru":"Извините, где автобусная остановка?","lvl":"A1"},{"sr":"Idite pravo, pa skrenite levo. Blizu je.","ru":"Идите прямо, потом поверните налево. Это близко.","lvl":"A1"},{"sr":"Da li je daleko do centra?","ru":"До центра далеко?","lvl":"A1"},{"sr":"Ne, pet minuta peške.","ru":"Нет, пять минут пешком.","lvl":"A1"},{"sr":"Dobar dan, tražim stan. Da li je ovaj slobodan?","ru":"Добрый день, ищу квартиру. Эта свободна?","lvl":"A1"},{"sr":"Da. Ima dve sobe, na trećem spratu.","ru":"Да. Две комнаты, на третьем этаже.","lvl":"A1"},{"sr":"Koliko je kirija?","ru":"Сколько аренда?","lvl":"A1"},{"sr":"Tristo evra mesečno, plus računi.","ru":"Триста евро в месяц, плюс счета.","lvl":"A1"},{"sr":"Da li je namešten?","ru":"Меблирована?","lvl":"A1"},{"sr":"Mogu li da vidim stan sutra?","ru":"Можно посмотреть квартиру завтра?","lvl":"A1"},{"sr":"Čime se baviš, Ana?","ru":"Чем занимаешься, Ана?","lvl":"A1"},{"sr":"Radim kao barista u kafiću. A ti?","ru":"Работаю бариста в кафе. А ты?","lvl":"A1"},{"sr":"Ja sam programer, radim u jednoj firmi.","ru":"Я программист, работаю в одной фирме.","lvl":"A1"},{"sr":"Super! Da li voliš svoj posao?","ru":"Супер! Ты любишь свою работу?","lvl":"A1"},{"sr":"Da, mnogo. A ti?","ru":"Да, очень. А ты?","lvl":"A1"},{"sr":"I ja. Volim kafu i ljude!","ru":"И я. Люблю кофе и людей!","lvl":"A1"},{"sr":"Kako izgleda tvoj dan?","ru":"Как выглядит твой день?","lvl":"A1"},{"sr":"Obično oko jedanaest.","ru":"Обычно около одиннадцати.","lvl":"A1"},{"sr":"Hoćeš da idemo na kafu?","ru":"Хочешь сходим на кофе?","lvl":"A1"},{"sr":"A sutra? Možeš?","ru":"А завтра? Можешь?","lvl":"A1"},{"sr":"Mogu u šest.","ru":"Могу в шесть.","lvl":"A1"},{"sr":"Super. Onda do sutra!","ru":"Отлично. Тогда до завтра!","lvl":"A1"},{"sr":"Zdravo! Jesi li ti odavde?","ru":"Привет! Ты отсюда?","lvl":"A1"},{"sr":"Ja sam iz Niša. Govoriš li srpski?","ru":"Я из Ниша. Ты говоришь по-сербски?","lvl":"A1"},{"sr":"Malo. Učim jer ovde radim i živim.","ru":"Немного. Учу, потому что здесь работаю и живу.","lvl":"A1"},{"sr":"Odlično! Da li ti se sviđa Novi Sad?","ru":"Отлично! Тебе нравится Нови-Сад?","lvl":"A1"},{"sr":"Idemo li na kafu?","ru":"Пойдём на кофе?","lvl":"A1"},{"sr":"Sutra u pet?","ru":"Завтра в пять?","lvl":"A1"},{"sr":"Naravno. Kada završavate posao?","ru":"Конечно. Когда вы заканчиваете работу?","lvl":"A1"},{"sr":"Može. Ako stignete ranije, javite mi se.","ru":"Хорошо. Если приедете раньше, напишите мне.","lvl":"A1"},{"sr":"Hvala što ste odgovorili tako brzo.","ru":"Спасибо, что ответили так быстро.","lvl":"A1"},{"sr":"Nema na čemu. Vidimo se sutra!","ru":"Не за что. Увидимся завтра!","lvl":"A1"},{"sr":"Šta si radila juče?","ru":"Что ты делала вчера?","lvl":"A2"},{"sr":"Išao sam na pijacu i kupio hranu.","ru":"Ходил на рынок и купил еду.","lvl":"A2"},{"sr":"Da li si video Anu?","ru":"Ты видел Ану?","lvl":"A2"},{"sr":"Ne, nisam je video.","ru":"Нет, я её не видел.","lvl":"A2"},{"sr":"Jesi li pročitala knjigu?","ru":"Ты прочитала книгу?","lvl":"A2"},{"sr":"Pozovi me kad završiš.","ru":"Позвони мне, когда закончишь.","lvl":"A2"},{"sr":"Hoću. Ne zovi me pre osam.","ru":"Хорошо. Не звони мне раньше восьми.","lvl":"A2"},{"sr":"Šta ćeš da radiš sutra?","ru":"Что будешь делать завтра?","lvl":"A2"},{"sr":"Ja ću putovati u Beograd sledeće nedelje.","ru":"Я поеду в Белград на следующей неделе.","lvl":"A2"},{"sr":"Super! Videćemo se kad se vratiš?","ru":"Супер! Увидимся, когда вернёшься?","lvl":"A2"},{"sr":"Dobar dan! Jednu šolju kafe, molim.","ru":"Добрый день! Одну чашку кофе, пожалуйста.","lvl":"A2"},{"sr":"Sa mlekom ili bez mleka?","ru":"С молоком или без молока?","lvl":"A2"},{"sr":"Bez mleka i bez šećera. Imate li kolač?","ru":"Без молока и без сахара. У вас есть пирожное?","lvl":"A2"},{"sr":"Izvinite, nema više kolača. Ima samo parče torte.","ru":"Извините, пирожных больше нет. Есть только кусок торта.","lvl":"A2"},{"sr":"Nema problema, samo kafu. Koliko je?","ru":"Не проблема, только кофе. Сколько?","lvl":"A2"},{"sr":"Sto osamdeset dinara.","ru":"Сто восемьдесят динаров.","lvl":"A2"},{"sr":"Gde si bila juče? Pisao sam ti.","ru":"Где ты была вчера? Я тебе писал.","lvl":"A2"},{"sr":"Kako ti se sviđa Novi Sad?","ru":"Как тебе Нови-Сад?","lvl":"A2"},{"sr":"Mnogo mi se sviđa! Samo mi je zimi hladno.","ru":"Очень нравится! Только зимой мне холодно.","lvl":"A2"},{"sr":"Pokazaću ti moj omiljeni kafić u centru.","ru":"Покажу тебе моё любимое кафе в центре.","lvl":"A2"},{"sr":"S kim ideš u Beograd?","ru":"С кем ты едешь в Белград?","lvl":"A2"},{"sr":"Idem sa drugaricom. Putujemo autobusom.","ru":"Еду с подругой. Едем на автобусе.","lvl":"A2"},{"sr":"Zašto ne vozom?","ru":"Почему не на поезде?","lvl":"A2"},{"sr":"Autobusom je jeftinije. Platićemo karticom.","ru":"На автобусе дешевле. Заплатим картой.","lvl":"A2"},{"sr":"Popićemo kafu sa mlekom i prošetati gradom.","ru":"Выпьем кофе с молоком и погуляем по городу.","lvl":"A2"},{"sr":"Čiji je ovaj telefon? Tvoj?","ru":"Чей это телефон? Твой?","lvl":"A2"},{"sr":"Nije moj, to je telefon mog brata.","ru":"Не мой, это телефон моего брата.","lvl":"A2"},{"sr":"A gde je on?","ru":"А где он?","lvl":"A2"},{"sr":"Dobar dan, doktore!","ru":"Добрый день, доктор!","lvl":"A2"},{"sr":"Dobar dan, gospođo. Šta vas muči?","ru":"Добрый день, госпожа. Что вас беспокоит?","lvl":"A2"},{"sr":"Boli me glava, doktore.","ru":"У меня болит голова, доктор.","lvl":"A2"},{"sr":"Izvinite, gde je pošta?","ru":"Извините, где почта?","lvl":"A2"},{"sr":"Idite pravo do semafora, pa skrenite levo.","ru":"Идите прямо до светофора, потом поверните налево.","lvl":"A2"},{"sr":"Je li daleko?","ru":"Далеко?","lvl":"A2"},{"sr":"Hvala vam puno!","ru":"Большое спасибо!","lvl":"A2"},{"sr":"Nema na čemu. Srećan put!","ru":"Не за что. Счастливого пути!","lvl":"A2"},{"sr":"Dobar dan. Šta vas muči?","ru":"Добрый день. Что вас беспокоит?","lvl":"A2"},{"sr":"Boli me grlo i imam temperaturu već dva dana.","ru":"У меня болит горло и температура уже два дня.","lvl":"A2"},{"sr":"Da, malo. I curi mi nos.","ru":"Да, немного. И течёт из носа.","lvl":"A2"},{"sr":"Hvala, doktore. Treba li mi recept?","ru":"Спасибо, доктор. Нужен ли мне рецепт?","lvl":"A2"},{"sr":"Ne, tablete su bez recepta.","ru":"Нет, таблетки без рецепта.","lvl":"A2"},{"sr":"Dobar dan. Treba mi nešto protiv kašlja.","ru":"Добрый день. Мне нужно что-нибудь от кашля.","lvl":"A2"},{"sr":"Izvolite sirup. Pijte ga dva puta dnevno.","ru":"Пожалуйста, сироп. Пейте его два раза в день.","lvl":"A2"},{"sr":"Četiristo dvadeset dinara.","ru":"Четыреста двадцать динаров.","lvl":"A2"},{"sr":"Dobar dan. Jednu povratnu kartu do Beograda, molim.","ru":"Добрый день. Один билет туда-обратно до Белграда, пожалуйста.","lvl":"A2"},{"sr":"Za sutra ujutru. U koliko sati polazi autobus?","ru":"На завтра утром. Во сколько отправляется автобус?","lvl":"A2"},{"sr":"Polazi u osam i petnaest, sa perona broj pet.","ru":"Отправляется в 8:15, с платформы номер пять.","lvl":"A2"},{"sr":"Osamsto dinara. Može li kartica?","ru":"Восемьсот динаров. Можно картой?","lvl":"A2"},{"sr":"Dobar dan. Želela bih da otvorim račun.","ru":"Добрый день. Я хотела бы открыть счёт.","lvl":"A2"},{"sr":"Izvolite. Imate li pasoš i boravišnu dozvolu?","ru":"Пожалуйста. У вас есть паспорт и вид на жительство?","lvl":"A2"},{"sr":"Imam. Mogu li da dobijem i karticu?","ru":"Есть. Можно получить и карту?","lvl":"A2"},{"sr":"Naravno. Potpišite ovde, molim vas.","ru":"Конечно. Подпишите здесь.","lvl":"A2"},{"sr":"Želela bih da pošaljem paket u Rusiju.","ru":"Я хотела бы отправить посылку в Россию.","lvl":"A2"},{"sr":"Popunite obrazac. Preporučeno ili obično?","ru":"Заполните бланк. Заказное или обычное?","lvl":"A2"},{"sr":"Preporučeno. Koliko košta slanje?","ru":"Заказное. Сколько стоит отправка?","lvl":"A2"},{"sr":"Hiljadu dvesta dinara.","ru":"Тысяча двести динаров.","lvl":"A2"},{"sr":"Koliko ima godina?","ru":"Сколько ей лет?","lvl":"A2"},{"sr":"Drago mi je što ćemo se upoznati!","ru":"Приятно, что мы познакомимся!","lvl":"A2"},{"sr":"Kako se osećaš danas?","ru":"Как ты себя чувствуешь сегодня?","lvl":"A2"},{"sr":"Zašto tako rano?","ru":"Почему так рано?","lvl":"A2"},{"sr":"Slažem se, rano je. Vidimo se posle posla?","ru":"Согласен, рано. Увидимся после работы?","lvl":"A2"},{"sr":"Može! Javi mi se kad završiš.","ru":"Давай! Напиши, когда закончишь.","lvl":"A2"},{"sr":"Hajde na kafu!","ru":"Давай на кофе!","lvl":"A2"},{"sr":"Baš mi se ne ide, još radim.","ru":"Совсем не хочется, я ещё работаю.","lvl":"A2"},{"sr":"Pa dobro, može i sutra.","ru":"Ну ладно, можно и завтра.","lvl":"A2"},{"sr":"Eto, tako! Čekam te kod pošte u pet.","ru":"Вот, так-то лучше! Жду тебя у почты в пять.","lvl":"A2"}];var GRAM=[{"q":"Как по-сербски «спасибо»?","o":["hvala","molim","izvini","doviđenja"],"e":"hvala = спасибо; molim = пожалуйста.","lvl":"A1"},{"q":"Что значит «kuća»?","o":["дом","кошка","дверь","комната"],"e":"kuća = дом; mačka = кошка.","lvl":"A1"},{"q":"Что значит «doručak»?","o":["завтрак","обед","ужин","десерт"],"e":"doručak = завтрак, ručak = обед, večera = ужин.","lvl":"A1"},{"q":"Какой это день недели: «utorak»?","o":["вторник","четверг","суббота","среда"],"e":"utorak = вторник; sreda = среда.","lvl":"A1"},{"q":"Что значит «gde»?","o":["где","когда","почему","кто"],"e":"gde = где; kada = когда; zašto = почему; ko = кто.","lvl":"A1"},{"q":"Как по-сербски «хлеб»?","o":["hleb","sir","meso","jaje"],"e":"hleb = хлеб; sir = сыр; meso = мясо; jaje = яйцо.","lvl":"A1"},{"q":"Что значит «levo»?","o":["налево","направо","прямо","назад"],"e":"levo = налево; desno = направо; pravo = прямо.","lvl":"A1"},{"q":"Что значит «skup»?","o":["дорогой","дешёвый","большой","новый"],"e":"skup = дорогой; jeftin = дешёвый.","lvl":"A1"},{"q":"Что значит «sestra»?","o":["сестра","тётя","дочь","подруга"],"e":"sestra = сестра; ćerka = дочь.","lvl":"A1"},{"q":"Что значит «Koliko košta?»","o":["Сколько стоит?","Который час?","Где находится?","Как тебя зовут?"],"e":"Koliko košta? — вопрос о цене.","lvl":"A1"},{"q":"Как по-сербски «окно»?","o":["prozor","vrata","zid","krov"],"e":"prozor = окно; vrata = дверь; zid = стена; krov = крыша.","lvl":"A1"},{"q":"Что значит «pekara»?","o":["пекарня","аптека","почта","банк"],"e":"pekara = пекарня; apoteka = аптека; pošta = почта.","lvl":"A1"},{"q":"Сколько будет: «pet i tri»?","o":["osam","sedam","devet","šest"],"e":"5 + 3 = 8 = osam.","lvl":"A1"},{"q":"Что значит «sutra»?","o":["завтра","вчера","сегодня","сейчас"],"e":"sutra = завтра; juče = вчера; danas = сегодня.","lvl":"A1"},{"q":"Что значит «ključ»?","o":["ключ","замок","дверь","карта"],"e":"ključ = ключ.","lvl":"A1"},{"q":"Что значит «Odakle si?»","o":["Откуда ты?","Где ты живёшь?","Кто ты?","Куда идёшь?"],"e":"Odakle = откуда.","lvl":"A1"},{"q":"Как по-сербски «вода»?","o":["voda","vino","pivo","sok"],"e":"voda = вода; sok = сок.","lvl":"A1"},{"q":"Что значит «Dobro jutro»?","o":["Доброе утро","Добрый вечер","Спокойной ночи","До свидания"],"e":"jutro = утро.","lvl":"A1"},{"q":"Ja ___ iz Rusije.","o":["sam","si","je","smo"],"e":"С «ja» — sam.","lvl":"A1"},{"q":"Ti ___ student?","o":["si","sam","je","ste"],"e":"С «ti» — si.","lvl":"A1"},{"q":"Mi ___ u Novom Sadu.","o":["živimo","živim","žive","živite"],"e":"mi → -mo: živimo.","lvl":"A1"},{"q":"Ona ___ kafu.","o":["pije","piješ","piju","pijem"],"e":"ona → -e: pije.","lvl":"A1"},{"q":"Ovo je ___ kuća.","o":["nova","nov","novo","novi"],"e":"kuća — женский род: nova.","lvl":"A1"},{"q":"To je ___ auto.","o":["novo","nova","nov","novi"],"e":"auto — средний род: novo.","lvl":"A1"},{"q":"Vidim ___.","o":["Anu","Ana","Ane","Ani"],"e":"Винительный женского рода на -a: -u (Anu).","lvl":"A1"},{"q":"Volim ___.","o":["kafu","kafa","kafe","kafom"],"e":"Винительный: kafa → kafu.","lvl":"A1"},{"q":"Imam dve ___.","o":["sestre","sestra","sestru","sestara"],"e":"После dva/dve — форма на -e: dve sestre.","lvl":"A1"},{"q":"Imam pet ___.","o":["knjiga","knjige","knjigu","knjigama"],"e":"После 5 и больше — родительный мн. числа: pet knjiga.","lvl":"A1"},{"q":"Živim ___ Beogradu.","o":["u","na","iz","do"],"e":"u + местный падеж: u Beogradu.","lvl":"A1"},{"q":"Idem ___ posao.","o":["na","u","iz","kod"],"e":"idem na posao (на работу).","lvl":"A1"},{"q":"Idem ___ školu.","o":["u","na","iz","od"],"e":"idem u školu.","lvl":"A1"},{"q":"___ je toalet?","o":["Gde","Kada","Koliko","Zašto"],"e":"Gde je toalet? — Где туалет?","lvl":"A1"},{"q":"___ košta hleb?","o":["Koliko","Gde","Kada","Ko"],"e":"Koliko košta? — Сколько стоит?","lvl":"A1"},{"q":"Ja ___ da idem kući. (Я должен идти домой.)","o":["moram","smem","mogu","neću"],"e":"moram = я должен.","lvl":"A1"},{"q":"Ne ___ da platim odmah. (Мне не нужно платить сразу.)","o":["moram","smem","hoću","možeš"],"e":"ne moram = мне не нужно; ne smem = мне нельзя.","lvl":"A1"},{"q":"Ja se ___ u sedam sati.","o":["budim","budi","budiš","budimo"],"e":"ja → -im: budim se.","lvl":"A1"},{"q":"Kako se ___?","o":["zoveš","zovem","zovu","zove"],"e":"Kako se zoveš? — Как тебя зовут?","lvl":"A1"},{"q":"To je ___ knjiga. (моя)","o":["moja","moj","moje","moju"],"e":"knjiga (ж.р.) → moja.","lvl":"A1"},{"q":"Hteo bih ___ kafu.","o":["jednu","jedna","jedne","jedno"],"e":"Винительный ж.р.: jednu kafu.","lvl":"A1"},{"q":"Gde ___ ti? (Где ты живёшь?)","o":["živiš","živim","živi","žive"],"e":"ti → -š: živiš.","lvl":"A1"},{"q":"Ona ne ___ ruski.","o":["govori","govoriš","govorim","govore"],"e":"ona → govori; ne ставится перед глаголом.","lvl":"A1"},{"q":"Что значит «glavobolja»?","o":["головная боль","зубная боль","насморк","температура"],"e":"glava + bol = головная боль.","lvl":"A2"},{"q":"Что значит «povratna karta»?","o":["билет туда-обратно","билет в один конец","проездной","расписание"],"e":"povratna karta — билет туда и обратно.","lvl":"A2"},{"q":"Что значит «plata»?","o":["зарплата","налог","пенсия","скидка"],"e":"plata = зарплата.","lvl":"A2"},{"q":"Что значит «komšija»?","o":["сосед","гость","коллега","начальник"],"e":"komšija = сосед.","lvl":"A2"},{"q":"Что значит «prehlada»?","o":["простуда","аллергия","рана","операция"],"e":"prehlada = простуда.","lvl":"A2"},{"q":"Что значит «prtljag»?","o":["багаж","паспорт","билет","чемодан"],"e":"prtljag = багаж; kofer = чемодан.","lvl":"A2"},{"q":"Что значит «lek»?","o":["лекарство","врач","рецепт","аптека"],"e":"lek = лекарство; recept = рецепт.","lvl":"A2"},{"q":"Что значит «ponekad»?","o":["иногда","всегда","никогда","часто"],"e":"ponekad = иногда; uvek = всегда; nikad = никогда.","lvl":"A2"},{"q":"Что значит «ljubazan»?","o":["любезный","ленивый","умный","усталый"],"e":"ljubazan = любезный.","lvl":"A2"},{"q":"Что значит «kašnjenje»?","o":["опоздание","отправление","прибытие","пересадка"],"e":"kašnjenje = опоздание, задержка.","lvl":"A2"},{"q":"Как по-сербски «паспорт»?","o":["pasoš","karta","viza","prtljag"],"e":"pasoš = паспорт.","lvl":"A2"},{"q":"Как по-сербски «дождь»?","o":["kiša","sneg","vetar","magla"],"e":"kiša = дождь; sneg = снег; vetar = ветер.","lvl":"A2"},{"q":"Что значит «račun» в ресторане?","o":["счёт","меню","чаевые","заказ"],"e":"račun = счёт (или чек).","lvl":"A2"},{"q":"Что значит «zbog»?","o":["из-за","вместо","кроме","через"],"e":"zbog = из-за (+ род. падеж).","lvl":"A2"},{"q":"Что значит «recept» у врача?","o":["рецепт","направление","анализ","справка"],"e":"recept = рецепт на лекарство.","lvl":"A2"},{"q":"Что значит «sastanak»?","o":["встреча, совещание","работа","зарплата","офис"],"e":"sastanak = встреча.","lvl":"A2"},{"q":"Marko je juče ___ film.","o":["gledao","gledati","gleda","gledaće"],"e":"Перфект: je + причастие на -o: gledao.","lvl":"A2"},{"q":"Ana je juče ___ kući. (ушла)","o":["otišla","otišao","otići","odlazi"],"e":"Ж. р.: otišla (sam/je + -la).","lvl":"A2"},{"q":"Juče sam ceo dan ___ pismo. (процесс)","o":["pisao","napisao","napiši","pisati"],"e":"Длительный процесс — несовершенный вид: pisao.","lvl":"A2"},{"q":"Juče sam ___ pismo. (результат)","o":["napisao","pisao","pišem","pisati"],"e":"Результат — совершенный вид: napisao.","lvl":"A2"},{"q":"Nemam ___.","o":["vremena","vreme","vremenu","vremenom"],"e":"nemam + род. падеж: vremena.","lvl":"A2"},{"q":"Dolazim iz ___.","o":["Rusije","Rusija","Rusiju","Rusiji"],"e":"iz + род. падеж: Rusije.","lvl":"A2"},{"q":"Kafa bez ___.","o":["šećera","šećer","šećeru","šećerom"],"e":"bez + род. падеж: šećera.","lvl":"A2"},{"q":"Dajem ___ poklon.","o":["sestri","sestru","sestra","sestrom"],"e":"Дательный: sestri.","lvl":"A2"},{"q":"Pišem ___ pismo.","o":["Marku","Marka","Marko","Markom"],"e":"Дательный: Marku.","lvl":"A2"},{"q":"Pričamo o ___.","o":["filmu","film","filma","filmom"],"e":"o + местный падеж: o filmu.","lvl":"A2"},{"q":"Putujem ___.","o":["autobusom","autobus","autobusu","autobusa"],"e":"Творительный: autobusom.","lvl":"A2"},{"q":"Idem u bioskop sa ___.","o":["prijateljicom","prijateljica","prijateljicu","prijateljice"],"e":"sa + творительный: prijateljicom.","lvl":"A2"},{"q":"Beograd je ___ od Novog Sada.","o":["veći","velik","najveći","veliki"],"e":"Сравнительная степень: veći.","lvl":"A2"},{"q":"Ovaj auto je ___ nego onaj.","o":["skuplji","skup","najskuplji","skupo"],"e":"Сравнительная степень: skuplji.","lvl":"A2"},{"q":"To je ___ restoran u gradu.","o":["najbolji","bolji","dobar","dobro"],"e":"Превосходная степень: najbolji.","lvl":"A2"},{"q":"___ polako, molim te! (Говори медленно)","o":["Govori","Govoriš","Govoriti","Govorim"],"e":"Повелительное наклонение: govori.","lvl":"A2"},{"q":"Nemoj da ___!","o":["kasniš","kasniti","kasnio","kasni"],"e":"nemoj da + настоящее время: nemoj da kasniš.","lvl":"A2"},{"q":"Zovem ___ sutra. (тебя)","o":["te","ti","tebi","ćeš"],"e":"Короткое винительное: te.","lvl":"A2"},{"q":"Dao sam ___ knjigu. (ему)","o":["mu","ga","njega","on"],"e":"Короткое дательное: mu.","lvl":"A2"},{"q":"Обратись к Петру: «___, dođi ovamo!»","o":["Petre","Petar","Petra","Petru"],"e":"Звательный: Petar → Petre.","lvl":"A2"},{"q":"Ana voli ___ brata. (своего)","o":["svog","njenog","njegovog","moga"],"e":"Если брат принадлежит подлежащему — свой: svog.","lvl":"A2"},{"q":"Bio sam ___ lekara.","o":["kod","u","na","do"],"e":"kod + род. падеж: у врача.","lvl":"A2"},{"q":"Boli me ___.","o":["glava","glavu","glave","glavi"],"e":"Подлежащее — именительный: boli me glava.","lvl":"A2"},{"q":"Hajde da ___.","o":["idemo","idem","ići","išao"],"e":"hajde da + настоящее: idemo.","lvl":"A2"},{"q":"Šta ste ___ juče?","o":["radili","radite","raditi","radiće"],"e":"Перфект, мн. число: radili.","lvl":"A2"},{"q":"Juče sam (я, м.р.) ___ hleb.","o":["kupio","kupila","kupiti","kupovati"],"e":"М. р.: kupio.","lvl":"A2"},{"q":"Sutra ___ biti kod kuće.","o":["ću","sam","bih","je"],"e":"Будущее время: ću biti.","lvl":"A2"}];</script>
+<script>
+(function(){
+  var tg=window.Telegram&&window.Telegram.WebApp;
+  function hap(t){try{if(tg&&tg.HapticFeedback){tg.HapticFeedback.notificationOccurred(t);}else if(navigator.vibrate){navigator.vibrate(t==='success'?20:60);}}catch(e){}}
+  var app=document.getElementById('app');
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2400);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a,n){return shuffle(a).slice(0,n);}
+  function ld(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d;}catch(e){return d;}}
+  var G=ld('srpski_games_v1',{xp:0,best:{},plays:0,streak:0,last:''});
+  function sv(){try{localStorage.setItem('srpski_games_v1',JSON.stringify(G));}catch(e){}}
+  var DICT=ld('srpski_rechnik_v1',{learned:{},rude:false});
+  var CY={a:'а',b:'б',v:'в',g:'г',d:'д',đ:'ђ',e:'е',ž:'ж',z:'з',i:'и',j:'ј',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',r:'р',s:'с',t:'т',ć:'ћ',u:'у',f:'ф',h:'х',c:'ц',č:'ч',š:'ш'};
+  function cyr(t){t=t.replace(/dž/g,'џ').replace(/Dž/g,'Џ').replace(/lj/g,'љ').replace(/Lj/g,'Љ').replace(/nj/g,'њ').replace(/Nj/g,'Њ');var o='';for(var i=0;i<t.length;i++){var ch=t[i],lo=ch.toLowerCase();if(CY[lo]){var c=CY[lo];o+=(ch!==lo)?c.toUpperCase():c;}else o+=ch;}return o;}
+  var V=null; // vocab items
+  var cfg={src:ld('srpski_games_src',{src:'learned',pos:'all'})};
+  function saveCfg(){try{localStorage.setItem('srpski_games_src',JSON.stringify(cfg.src));}catch(e){}}
+  function learnedN(){var n=0;V.forEach(function(x){if(DICT.learned&&DICT.learned[x.s])n++;});return n;}
+  function pool(filter){
+    var useL=cfg.src.src==='learned'&&learnedN()>=8;
+    return V.filter(function(x){
+      if(x.x&&!DICT.rude)return false;
+      if(useL&&!(DICT.learned&&DICT.learned[x.s]))return false;
+      if(cfg.src.pos!=='all'&&x.p!==cfg.src.pos)return false;
+      return filter?filter(x):true;
+    });
+  }
+  function distract(correct,all,n,key){
+    var out=[],seen={};seen[correct[key]]=1;
+    var same=shuffle(all.filter(function(x){return x.p===correct.p&&x.s!==correct.s;}));
+    var rest=shuffle(all.filter(function(x){return x.s!==correct.s;}));
+    same.concat(rest).forEach(function(x){if(out.length<n&&!seen[x[key]]){seen[x[key]]=1;out.push(x);}});
+    return out;
+  }
+  function streakBump(){var d=new Date().toISOString().slice(0,10);if(G.last===d)return;var y=new Date(Date.now()-864e5).toISOString().slice(0,10);G.streak=(G.last===y)?G.streak+1:1;G.last=d;}
+  function award(game,score,xp,label){
+    G.xp+=xp;G.plays++;streakBump();var best=G.best[game]||0;var nb=score>best;if(nb)G.best[game]=score;sv();head();
+    return nb;
+  }
+  function head(){$('stats').innerHTML='<span>⭐ '+G.xp+' очков</span><span>🔥 серия: '+(G.streak||0)+' дн.</span><span>🎮 игр: '+G.plays+'</span>';}
+
+  // ---------- audio ----------
+  var audio=null,idx=null,idxP=null,curBtn=null;
+  function srVoice(){if(!('speechSynthesis' in window))return null;var v=speechSynthesis.getVoices()||[];var f=v.filter(function(x){return (x.lang||'').toLowerCase().replace('_','-').indexOf('sr')===0;})[0];if(f)return f;return v.filter(function(x){return /^(hr|bs)/i.test(x.lang||'');})[0]||null;}
+  if('speechSynthesis' in window){try{speechSynthesis.getVoices();}catch(e){}}
+  function loadIdx(){if(idxP)return idxP;idxP=fetch('https://raw.githubusercontent.com/nastyabalakina4-a11y/srpski/main/audio/index.json').then(function(r){return r.json();}).then(function(j){idx=j;return j;}).catch(function(){idxP=null;return null;});return idxP;}
+  loadIdx();
+  function stopAudio(){try{if(audio){audio.pause();audio=null;}}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}if(curBtn){curBtn.classList.remove('on');curBtn=null;}}
+  function playBlob(url,btn){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var a=new Audio(u);audio=a;a.onended=function(){if(btn)btn.classList.remove('on');URL.revokeObjectURL(u);};a.onerror=function(){if(btn)btn.classList.remove('on');};if(btn)btn.classList.add('on');return a.play();});}
+  function speak(text,btn){
+    stopAudio();curBtn=btn||null;
+    if(idx&&idx[text]){try{var fa=new Audio('https://raw.githubusercontent.com/nastyabalakina4-a11y/srpski/main/audio/'+idx[text]+'.mp3');audio=fa;fa.preload='auto';var foff=function(){if(btn)btn.classList.remove('on');};fa.onended=foff;fa.onerror=function(){foff();speakSlow(text,btn);};if(btn)btn.classList.add('on');var fp=fa.play();if(fp&&fp.catch)fp.catch(function(){foff();speakSlow(text,btn);});return;}catch(e){}}
+    speakSlow(text,btn);
+  }
+  function speakSlow(text,btn){
+    stopAudio();curBtn=btn||null;
+    var v=null;try{v=srVoice();}catch(e){}
+    if(v){try{var u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=0.85;if(btn)btn.classList.add('on');u.onend=u.onerror=function(){if(btn)btn.classList.remove('on');};speechSynthesis.speak(u);return;}catch(e){}}
+    function local(){loadIdx().then(function(j){if(j&&j[text])return playBlob('https://raw.githubusercontent.com/nastyabalakina4-a11y/srpski/main/audio/'+j[text]+'.mp3',btn);throw 0;}).catch(function(){if(btn)btn.classList.remove('on');toast('Озвучка недоступна на этом устройстве');});}
+    if(navigator.onLine===false){local();return;}
+    playBlob('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=sr&q='+encodeURIComponent(text.replace(/\s*\/\s*/g,', ')),btn).catch(function(){if(btn)btn.classList.remove('on');local();});
+  }
+
+  // ---------- navigation ----------
+  var timer=null,CUR=null;
+  function clearT(){if(timer){clearInterval(timer);clearTimeout(timer);timer=null;}}
+  function topBar(title,right){return '<div class="top"><button class="bk" id="bk">← Игры</button><span>'+title+'</span><span id="tr">'+(right||'')+'</span></div>';}
+  function home(){
+    clearT();stopAudio();CUR=null;
+    var ln=learnedN(),usingL=cfg.src.src==='learned'&&ln>=8;
+    var posOpts=[['all','Все части речи'],['noun','Существительные'],['verb','Глаголы'],['adj','Прилагательные'],['adv','Наречия'],['phr','Фразы']];
+    var h='<div class="card src"><div class="row"><div><label>Слова для игр</label><select id="ssrc"><option value="learned"'+(cfg.src.src==='learned'?' selected':'')+'>Выученные (✓ в словаре): '+ln+'</option><option value="all"'+(cfg.src.src==='all'?' selected':'')+'>Все слова</option></select></div><div><label>Часть речи</label><select id="spos">'+posOpts.map(function(o){return '<option value="'+o[0]+'"'+(cfg.src.pos===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div></div>'+(cfg.src.src==='learned'&&ln<8?'<div class="warn" style="margin:10px 0 0">Выученных слов пока меньше 8, поэтому игры используют все слова. Отмечай ✓ в «Базовом словаре», и игры будут по ним.</div>':(usingL?'<p class="small soft" style="margin:8px 0 0">Играем по твоим выученным словам.</p>':''))+'</div>';
+    var games=[['memory','🧩','Мемори','Найди пары: слово и перевод'],['blitz','⚡','Блиц-перевод','60 секунд, чем больше тем лучше'],['listen','🎧','Слушай и выбери','Услышь слово и выбери перевод'],['letters','🔤','Собери слово','Составь слово из букв'],['sent','🧱','Собери фразу','Фразы из диалогов уроков'],['cyr','Ћ','Кириллица','Читай слова кириллицей'],['gram','📐','Грамматика-блиц','Вопросы из тестов A1 и A2']];
+    h+='<div class="grid">'+games.map(function(g){var b=G.best[g[0]];return '<button class="g" data-g="'+g[0]+'"><span class="e">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small>'+(b?'<span class="bs">рекорд: '+b+'</span>':'')+'</button>';}).join('')+'</div><p class="center small" style="margin-top:16px"><a class="home" href="index.html">← На главную</a></p>';
+    app.innerHTML=h;window.scrollTo(0,0);
+    $('ssrc').onchange=function(){cfg.src.src=$('ssrc').value;saveCfg();home();};
+    $('spos').onchange=function(){cfg.src.pos=$('spos').value;saveCfg();};
+    [].forEach.call(app.querySelectorAll('[data-g]'),function(b){b.onclick=function(){start(b.dataset.g);};});
+  }
+  function start(g){
+    var need={memory:6,blitz:8,listen:8,letters:8,cyr:8}[g]||0;
+    if(need&&pool(g==='letters'?isLetterWord:null).length<need){toast('Слишком мало слов под этот фильтр: выбери «Все слова» или «Все части речи»');return;}
+    ({memory:memory,blitz:blitz,listen:listen,letters:letters,sent:sentGame,cyr:cyrGame,gram:gram})[g]();
+    var bk=$('bk');if(bk)bk.onclick=home;
+  }
+  function isLetterWord(x){return /^[a-zčćšžđ]{4,10}$/.test(x.s)&&!x.x;}
+  function finish(game,score,xp,extra){
+    clearT();stopAudio();
+    var nb=award(game,score,xp);
+    app.innerHTML=topBar('Итог')+'<div class="card center"><div class="soft small">Результат</div><div class="big">'+score+'</div>'+(nb?'<p class="combo">🏆 Новый рекорд!</p>':'<p class="soft small">Рекорд: '+(G.best[game]||score)+'</p>')+'<p>+'+xp+' ⭐</p>'+(extra?'<p class="soft small">'+extra+'</p>':'')+'<div class="row2"><button class="btn" id="again">Ещё раз</button><button class="btn alt" id="menu">В меню</button></div></div>';
+    $('bk').onclick=home;$('menu').onclick=home;$('again').onclick=function(){start(game);};
+    hap('success');
+  }
+  function mcQ(title,right,items,getQ,getCorrect,optLabel,onDone,opts){
+    // generic MC loop; used by listen & cyr & gram
+  }
+
+  // ---------- 1. Memory ----------
+  function memory(){
+    var ws=pick(pool(function(x){return x.s.length<=14&&x.r.length<=22;}),6);
+    var cards=[];ws.forEach(function(w,i){cards.push({id:i,t:w.s,l:'sr'});cards.push({id:i,t:w.r,l:'ru'});});
+    cards=shuffle(cards);var first=null,lock=false,moves=0,found=0,t0=Date.now();
+    app.innerHTML=topBar('Мемори','<span id="mv">Ходы: 0</span>')+'<p class="sub">Найди пары: сербское слово и перевод</p><div class="mem" id="mem">'+cards.map(function(c,i){return '<button class="mc" data-i="'+i+'">?</button>';}).join('')+'</div>';
+    $('mem').onclick=function(e){
+      var b=e.target.closest('.mc');if(!b||lock||b.classList.contains('open')||b.classList.contains('done'))return;
+      var c=cards[+b.dataset.i];b.classList.add('open');b.textContent=c.t;if(c.l==='ru')b.classList.add('ru');
+      if(c.l==='sr')speak(c.t,null);
+      if(!first){first=b;return;}
+      moves++;$('mv').textContent='Ходы: '+moves;var a=cards[+first.dataset.i];
+      if(a.id===c.id&&a.l!==c.l){first.className='mc done'+(a.l==='ru'?' ru':'');b.className='mc done'+(c.l==='ru'?' ru':'');first=null;found++;hap('success');
+        if(found===6){var sec=Math.round((Date.now()-t0)/1000);var score=Math.max(0,100-(moves-6)*5-Math.max(0,sec-40));setTimeout(function(){finish('memory',score,Math.max(5,Math.round(score/5)),'Ходов: '+moves+', время: '+sec+' с');},500);}
+      }else{lock=true;var f=first;first=null;setTimeout(function(){[f,b].forEach(function(x){x.className='mc';x.textContent='?';});lock=false;},800);}
+    };
+  }
+
+  // ---------- 2. Blitz ----------
+  function blitz(){
+    var all=pool(function(x){return x.r.length<=40;});var left=60,ok=0,bad=0,combo=0,bestC=0,q=null,busy=false;
+    app.innerHTML=topBar('Блиц','<span id="tm">60</span>')+'<div class="bar"><i id="bar"></i></div><div class="center small"><span id="sc">0</span> верно · <span class="combo" id="cb"></span></div><div class="q" id="bq"></div><div class="sub" id="bs"></div><div id="bo"></div>';
+    function next(){
+      busy=false;var w=all[Math.floor(Math.random()*all.length)];var dir=Math.random()<.5?'sr':'ru';
+      var d=distract(w,all,3,dir==='sr'?'r':'s');var opts=shuffle([w].concat(d));q={w:w,dir:dir};
+      $('bq').textContent=dir==='sr'?w.s:w.r;$('bs').textContent=dir==='sr'?'Что это значит?':'Как по-сербски?';
+      $('bo').innerHTML=opts.map(function(o,i){return '<button class="opt" data-s="'+esc(o.s)+'">'+esc(dir==='sr'?o.r:o.s)+'</button>';}).join('');
+    }
+    $('bo').onclick=function(e){var b=e.target.closest('.opt');if(!b||busy)return;busy=true;
+      var good=b.dataset.s===q.w.s;
+      if(good){ok++;combo++;if(combo>bestC)bestC=combo;b.classList.add('ok');hap('success');}
+      else{bad++;combo=0;b.classList.add('no');[].forEach.call($('bo').children,function(x){if(x.dataset.s===q.w.s)x.classList.add('ok');});hap('error');}
+      $('sc').textContent=ok;$('cb').textContent=combo>=3?'серия ×'+combo:'';
+      setTimeout(next,good?250:800);};
+    next();
+    timer=setInterval(function(){left--;$('tm').textContent=left;$('bar').style.width=(left/60*100)+'%';
+      if(left<=0){clearT();finish('blitz',ok,ok*2+Math.floor(bestC/3),'Ошибок: '+bad+', лучшая серия: '+bestC);}},1000);
+  }
+
+  // ---------- 3. Listen ----------
+  function listen(){
+    var all=pool(function(x){return x.r.length<=40;});var ws=pick(all,8),i=0,ok=0,busy=false;
+    function show(){
+      busy=false;var w=ws[i],opts=shuffle([w].concat(distract(w,all,3,'r')));
+      app.innerHTML=topBar('Слушай','<span>'+(i+1)+' / 8</span>')+'<div class="bar"><i style="width:'+(i/8*100)+'%"></i></div><p class="sub">Нажми, чтобы услышать слово, и выбери перевод</p><button class="play" id="pl">🔊</button><div id="lo">'+opts.map(function(o){return '<button class="opt" data-s="'+esc(o.s)+'">'+esc(o.r)+'</button>';}).join('')+'</div><div class="fb" id="fb"></div>';
+      $('bk').onclick=home;$('pl').onclick=function(){speak(w.s,$('pl'));};
+      setTimeout(function(){speak(w.s,$('pl'));},200);
+      $('lo').onclick=function(e){var b=e.target.closest('.opt');if(!b||busy)return;busy=true;var good=b.dataset.s===w.s;
+        if(good){ok++;b.classList.add('ok');hap('success');}else{b.classList.add('no');[].forEach.call($('lo').children,function(x){if(x.dataset.s===w.s)x.classList.add('ok');});hap('error');}
+        $('fb').innerHTML='<b class="'+(good?'ok':'no')+'">'+(good?'Верно!':'Неверно')+'</b> '+esc(w.s)+' — '+esc(w.r);
+        setTimeout(function(){i++;if(i>=8)finish('listen',ok,ok*3,'Верно: '+ok+' из 8');else show();},1300);};
+    }
+    show();
+  }
+
+  // ---------- 4. Letters ----------
+  function letters(){
+    var ws=pick(pool(isLetterWord),8),i=0,ok=0;
+    function show(){
+      var w=ws[i],letters=w.s.split('');var tiles=shuffle(letters.map(function(c,k){return {c:c,k:k,u:false};}));
+      var cur=[],hints=0,done=false;
+      app.innerHTML=topBar('Собери слово','<span>'+(i+1)+' / 8</span>')+'<div class="bar"><i style="width:'+(i/8*100)+'%"></i></div><div class="q" style="font-size:24px">'+esc(w.r)+'</div><div class="sub">'+({noun:'существительное',verb:'глагол',adj:'прилагательное',adv:'наречие',phr:'фраза',pron:'местоимение',num:'числительное'}[w.p]||'')+(w.g?' ('+w.g+')':'')+'</div><div class="slots" id="sl"></div><div class="tiles" id="tl"></div><div class="row2"><button class="btn alt" id="hn">💡 Подсказка</button><button class="btn alt" id="bs">⌫</button><button class="btn alt" id="sk">Пропустить</button></div><div class="fb" id="fb"></div>';
+      $('bk').onclick=home;
+      function draw(){
+        $('sl').innerHTML=letters.map(function(_,k){return '<div class="slot'+(cur[k]?' f':'')+'">'+(cur[k]?cur[k].c:'')+'</div>';}).join('');
+        $('tl').innerHTML=tiles.map(function(t,k){return '<button class="tile'+(t.u?' used':'')+'" data-k="'+k+'">'+t.c+'</button>';}).join('');
+      }
+      function check(){
+        if(cur.length<letters.length)return;
+        var s=cur.map(function(t){return t.c;}).join('');done=true;
+        if(s===w.s){ok++;hap('success');var pts=Math.max(1,3-hints);$('fb').innerHTML='<b class="ok">Верно!</b> '+esc(w.s);speak(w.s,null);}
+        else{hap('error');$('fb').innerHTML='<b class="no">Не то</b> Правильно: '+esc(w.s);}
+        setTimeout(function(){i++;if(i>=8)finish('letters',ok,ok*4,'Собрано: '+ok+' из 8');else show();},1300);
+      }
+      $('tl').onclick=function(e){var b=e.target.closest('.tile');if(!b||done)return;var t=tiles[+b.dataset.k];if(t.u)return;t.u=true;cur.push(t);draw();check();};
+      $('bs').onclick=function(){if(done)return;var t=cur.pop();if(t){t.u=false;draw();}};
+      $('hn').onclick=function(){if(done)return;hints++;
+        // reset and place correct prefix
+        cur.forEach(function(t){t.u=false;});var n=Math.min(letters.length-1,hints);cur=[];
+        for(var k=0;k<n;k++){var t=tiles.filter(function(x){return !x.u&&x.c===letters[k];})[0];if(t){t.u=true;cur.push(t);}}
+        draw();};
+      $('sk').onclick=function(){if(done)return;done=true;$('fb').innerHTML='<b class="no">Пропущено</b> '+esc(w.s);setTimeout(function(){i++;if(i>=8)finish('letters',ok,ok*4,'Собрано: '+ok+' из 8');else show();},1200);};
+      draw();
+    }
+    show();
+  }
+
+  // ---------- 5. Sentence builder ----------
+  function sentGame(){
+    var lv=ld('srpski_games_lvl','all');
+    app.innerHTML=topBar('Собери фразу')+'<div class="card"><p>Фразы взяты из диалогов уроков. Нажимай слова в правильном порядке.</p><label class="small soft">Уровень</label><select id="lv"><option value="all">A1 + A2</option><option value="A1">Только A1</option><option value="A2">Только A2</option></select><button class="btn full" id="go" style="margin-top:12px">Играть</button></div>';
+    $('lv').value=lv;$('bk').onclick=home;
+    $('go').onclick=function(){try{localStorage.setItem('srpski_games_lvl',JSON.stringify($('lv').value));}catch(e){}runSent($('lv').value);};
+  }
+  function runSent(lv){
+    var ss=pick(SENT.filter(function(s){return lv==='all'||s.lvl===lv;}),8),i=0,ok=0;
+    function show(){
+      var s=ss[i],words=s.sr.split(' ');var tiles=shuffle(words.map(function(w,k){return {w:w,k:k,u:false};}));var cur=[],done=false;
+      app.innerHTML=topBar('Собери фразу','<span>'+(i+1)+' / 8</span>')+'<div class="bar"><i style="width:'+(i/8*100)+'%"></i></div><div class="q" style="font-size:21px;font-family:inherit">'+esc(s.ru)+'</div><div class="sub">Составь фразу по-сербски</div><div class="sent" id="sn"></div><div class="tiles" id="tl"></div><div class="row2"><button class="btn alt" id="bs">⌫</button><button class="btn" id="ck">Проверить</button></div><div class="fb" id="fb"></div>';
+      $('bk').onclick=home;
+      function draw(){$('sn').innerHTML=cur.map(function(t){return '<span class="tile w">'+esc(t.w)+'</span>';}).join('');
+        $('tl').innerHTML=tiles.map(function(t,k){return '<button class="tile w'+(t.u?' used':'')+'" data-k="'+k+'">'+esc(t.w)+'</button>';}).join('');}
+      $('tl').onclick=function(e){var b=e.target.closest('.tile');if(!b||done)return;var t=tiles[+b.dataset.k];if(t.u)return;t.u=true;cur.push(t);draw();};
+      $('bs').onclick=function(){if(done)return;var t=cur.pop();if(t){t.u=false;draw();}};
+      $('ck').onclick=function(){if(done||!cur.length)return;var got=cur.map(function(t){return t.w;}).join(' ');
+        if(cur.length<words.length){toast('Использованы не все слова');return;}
+        done=true;if(got===s.sr){ok++;hap('success');$('fb').innerHTML='<b class="ok">Верно!</b>';speak(s.sr,null);}
+        else{hap('error');$('fb').innerHTML='<b class="no">Не совсем.</b> Правильно: '+esc(s.sr);}
+        setTimeout(function(){i++;if(i>=8)finish('sent',ok,ok*4,'Верно: '+ok+' из 8');else show();},got===s.sr?1500:2600);};
+      draw();
+    }
+    show();
+  }
+
+  // ---------- 6. Cyrillic ----------
+  function cyrGame(){
+    var all=pool(function(x){return /^[a-zčćšžđ ]{3,14}$/.test(x.s)&&x.s.indexOf(' ')<0;});
+    if(all.length<8)all=pool(function(x){return x.s.length<=16;});
+    var ws=pick(all,10),i=0,ok=0,busy=false;
+    function show(){
+      busy=false;var w=ws[i],mode=Math.random()<.65?'c2l':'l2c';
+      var ds=shuffle(all.filter(function(x){return x.s!==w.s&&Math.abs(x.s.length-w.s.length)<=1;})).slice(0,3);
+      if(ds.length<3)ds=distract(w,all,3,'s');
+      var opts=shuffle([w].concat(ds));
+      app.innerHTML=topBar('Кириллица','<span>'+(i+1)+' / 10</span>')+'<div class="bar"><i style="width:'+(i/10*100)+'%"></i></div><div class="sub">'+(mode==='c2l'?'Как это пишется латиницей?':'Как это пишется кириллицей?')+'</div><div class="q">'+esc(mode==='c2l'?cyr(w.s):w.s)+'</div><div id="co">'+opts.map(function(o){return '<button class="opt" data-s="'+esc(o.s)+'">'+esc(mode==='c2l'?o.s:cyr(o.s))+'</button>';}).join('')+'</div><div class="fb" id="fb"></div>';
+      $('bk').onclick=home;
+      $('co').onclick=function(e){var b=e.target.closest('.opt');if(!b||busy)return;busy=true;var good=b.dataset.s===w.s;
+        if(good){ok++;b.classList.add('ok');hap('success');}else{b.classList.add('no');[].forEach.call($('co').children,function(x){if(x.dataset.s===w.s)x.classList.add('ok');});hap('error');}
+        $('fb').innerHTML=esc(w.s)+' = '+esc(cyr(w.s))+' — '+esc(w.r);speak(w.s,null);
+        setTimeout(function(){i++;if(i>=10)finish('cyr',ok,ok*3,'Верно: '+ok+' из 10');else show();},1500);};
+    }
+    show();
+  }
+
+  // ---------- 7. Grammar blitz ----------
+  function gram(){
+    var lv=ld('srpski_games_glvl','all');
+    app.innerHTML=topBar('Грамматика-блиц')+'<div class="card"><p>10 вопросов из тестов A1 и A2 с объяснением после каждого ответа.</p><label class="small soft">Уровень</label><select id="lv"><option value="all">A1 + A2</option><option value="A1">Только A1</option><option value="A2">Только A2</option></select><button class="btn full" id="go" style="margin-top:12px">Играть</button></div>';
+    $('lv').value=lv;$('bk').onclick=home;
+    $('go').onclick=function(){try{localStorage.setItem('srpski_games_glvl',JSON.stringify($('lv').value));}catch(e){}runGram($('lv').value);};
+  }
+  function runGram(lv){
+    var qs=pick(GRAM.filter(function(q){return lv==='all'||q.lvl===lv;}),10),i=0,ok=0,busy=false;
+    function show(){
+      busy=false;var q=qs[i],opts=shuffle(q.o);
+      app.innerHTML=topBar('Грамматика','<span>'+(i+1)+' / 10</span>')+'<div class="bar"><i style="width:'+(i/10*100)+'%"></i></div><div class="q" style="font-size:22px;font-family:inherit">'+esc(q.q)+'</div><div id="go2">'+opts.map(function(o){return '<button class="opt" data-o="'+esc(o)+'">'+esc(o)+'</button>';}).join('')+'</div><div class="fb" id="fb"></div>';
+      $('bk').onclick=home;
+      $('go2').onclick=function(e){var b=e.target.closest('.opt');if(!b||busy)return;busy=true;var good=b.dataset.o===q.o[0];
+        if(good){ok++;b.classList.add('ok');hap('success');}else{b.classList.add('no');[].forEach.call($('go2').children,function(x){if(x.dataset.o===q.o[0])x.classList.add('ok');});hap('error');}
+        $('fb').innerHTML='<b class="'+(good?'ok':'no')+'">'+(good?'Верно!':'Неверно.')+'</b> '+esc(q.e||'');
+        setTimeout(function(){i++;if(i>=10)finish('gram',ok,ok*3,'Верно: '+ok+' из 10');else show();},good?1600:2800);};
+    }
+    show();
+  }
+
+  // ---------- boot ----------
+  head();
+  if(tg){try{tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor("#4C1B32");if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(function(){if(CUR||document.getElementById('bk')){home();}else{location.href='index.html';}});}}catch(e){}}
+  fetch('vocab.json').then(function(r){return r.json();}).then(function(d){V=d.items;home();}).catch(function(){app.innerHTML='<div class="card center"><p>Не удалось загрузить слова. Проверь интернет и открой страницу ещё раз.</p></div>';});
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+})();
+</script>
+</body></html>
