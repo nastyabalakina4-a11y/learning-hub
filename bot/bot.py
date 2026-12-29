@@ -45,6 +45,7 @@ dp = Dispatcher()
 def main_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text=texts.BTN_OPEN, web_app=WebAppInfo(url=WEBAPP_URL))],
+        [InlineKeyboardButton(text=texts.BTN_SITE, web_app=WebAppInfo(url=texts.SITE_URL))],
         [InlineKeyboardButton(text=texts.BTN_CONTACT, url=texts.CONTACT_URL)],
     ])
 

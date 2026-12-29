@@ -8,6 +8,9 @@ WELCOME = (
 )
 
 BTN_OPEN = "✧ Открыть Viver-lab"
+BTN_SITE = "🌐 Сайт Viver Lab"
+# Сайт открывается внутри Telegram как мини-приложение
+SITE_URL = "https://viver-lab.com"
 BTN_GUIDES = "📘 Гайды"
 BTN_CONTACT = "💬 Написать менеджеру"
 # Ссылка по номеру телефона. Если не открывается — заменить на https://t.me/<username менеджера>
